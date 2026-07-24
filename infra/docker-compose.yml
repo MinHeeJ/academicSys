@@ -1,0 +1,54 @@
+services:
+  database:
+    image: postgres:16.4-alpine
+    ports:
+      - "${POSTGRES_HOST_PORT:-19032}:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-academic_common}
+      POSTGRES_USER: ${POSTGRES_USER:-academic}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-academic}
+    volumes:
+      - academic_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  backend:
+    image: academic-common-backend:0.1.0
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    pull_policy: build
+    ports:
+      - "${BACKEND_HOST_PORT:-19081}:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/academic_common
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-academic}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-academic}
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+  frontend:
+    image: academic-common-frontend:0.1.0
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    pull_policy: build
+    ports:
+      - "${FRONTEND_HOST_PORT:-19082}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/ >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  academic_postgres_data:

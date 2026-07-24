@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.ac.knue.cms.common.domain.CommonRecordMapper">
+  <resultMap id="CommonRecordMap" type="kr.ac.knue.cms.common.domain.CommonRecord">
+    <id property="recordId" column="record_id"/>
+    <result property="recordType" column="record_type"/>
+    <result property="naturalKey" column="natural_key"/>
+    <result property="payloadJson" column="payload_json"/>
+    <result property="statusCode" column="status_code"/>
+    <result property="createdAt" column="created_at"/>
+    <result property="updatedAt" column="updated_at"/>
+  </resultMap>
+  <select id="findRecords" resultMap="CommonRecordMap">
+    SELECT record_id, record_type, natural_key, payload_json::text AS payload_json, status_code, created_at, updated_at
+    FROM common_config_record
+    WHERE record_type = #{recordType}
+    <if test="filter != null and filter != ''">
+      AND (natural_key ILIKE CONCAT('%', #{filter}, '%') OR payload_json::text ILIKE CONCAT('%', #{filter}, '%'))
+    </if>
+    ORDER BY updated_at DESC, natural_key ASC
+    LIMIT #{limit} OFFSET #{offset}
+  </select>
+  <select id="countRecords" resultType="long">
+    SELECT COUNT(*)
+    FROM common_config_record
+    WHERE record_type = #{recordType}
+    <if test="filter != null and filter != ''">
+      AND (natural_key ILIKE CONCAT('%', #{filter}, '%') OR payload_json::text ILIKE CONCAT('%', #{filter}, '%'))
+    </if>
+  </select>
+  <insert id="upsertRecord">
+    INSERT INTO common_config_record (record_type, natural_key, payload_json, status_code, created_by, updated_by)
+    VALUES (#{recordType}, #{naturalKey}, CAST(#{payloadJson} AS jsonb), #{statusCode}, #{actor}, #{actor})
+    ON CONFLICT (record_type, natural_key)
+    DO UPDATE SET payload_json = EXCLUDED.payload_json, status_code = EXCLUDED.status_code, updated_by = EXCLUDED.updated_by, updated_at = now()
+  </insert>
+  <insert id="insertAudit">
+    INSERT INTO audit_log (event_type, record_type, natural_key, payload_json, actor, request_id)
+    VALUES (#{eventType}, #{recordType}, #{naturalKey}, CAST(#{payloadJson} AS jsonb), #{actor}, #{requestId})
+  </insert>
+  <select id="findKorusFaculty" resultType="map">
+    SELECT personnel_no AS "personnelNo", full_name AS "name", organization_code AS "department", employment_status AS "employmentStatus"
+    FROM korus_user_snapshot
+    ORDER BY personnel_no ASC
+  </select>
+  <select id="findKorusOrganizations" resultType="map">
+    SELECT org_code AS "orgCode", org_name AS "orgName", org_type AS "orgType"
+    FROM organization
+    WHERE use_yn = true
+    ORDER BY org_code ASC
+  </select>
+  <select id="findKorusAppointments" resultType="map">
+    SELECT appointment_code AS "appointmentCode", personnel_no AS "personnelNo", org_code AS "orgCode"
+    FROM appointment
+    ORDER BY personnel_no ASC, appointment_code ASC
+  </select>
+  <select id="healthCheck" resultType="int">
+    SELECT 1
+  </select>
+  <select id="countSuccessfulMigrations" resultType="int">
+    SELECT COUNT(*)
+    FROM flyway_schema_history
+    WHERE success = true
+  </select>
+</mapper>
