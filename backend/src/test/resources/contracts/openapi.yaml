@@ -1,0 +1,2477 @@
+openapi: 3.0.3
+info:
+  title: KNUE Academic Common API
+  version: 0.1.0
+  description: 한국교원대학교 교수업적평가시스템 공통기능 1차 REST API 계약
+servers:
+- url: /
+security:
+- sessionCookie: []
+paths:
+  /api/admin/users:
+    get:
+      operationId: get_api_admin_users
+      summary: 사용자 관리 처리
+      x-related-requirements:
+      - REQ-001
+      x-related-fr:
+      - CMN-FR-001
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 조회 요청은 상태를 변경하지 않는다.
+      x-required-tests:
+      - contract test
+  /api/admin/organizations:
+    get:
+      operationId: get_api_admin_organizations
+      summary: 조직 관리 처리
+      x-related-requirements:
+      - REQ-002
+      x-related-fr:
+      - CMN-FR-002
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 조회 요청은 상태를 변경하지 않는다.
+      x-required-tests:
+      - contract test
+  /api/admin/appointments:
+    get:
+      operationId: get_api_admin_appointments
+      summary: 보직 관리 처리
+      x-related-requirements:
+      - REQ-003
+      x-related-fr:
+      - CMN-FR-003
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 조회 요청은 상태를 변경하지 않는다.
+      x-required-tests:
+      - contract test
+  /api/admin/roles:
+    get:
+      operationId: get_api_admin_roles
+      summary: 역할 관리 처리
+      x-related-requirements:
+      - REQ-004
+      x-related-fr:
+      - CMN-FR-005
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 조회 요청은 상태를 변경하지 않는다.
+      x-required-tests:
+      - contract test
+  /api/admin/user-roles:
+    post:
+      operationId: post_api_admin_user_roles
+      summary: 사용자 역할 관리 처리
+      x-related-requirements:
+      - REQ-005
+      x-related-fr:
+      - CMN-FR-006
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify post_api_admin_user_roles contract'
+      - 'auth: verify post_api_admin_user_roles contract'
+      - 'validation: verify post_api_admin_user_roles contract'
+      - 'business: verify post_api_admin_user_roles contract'
+      - 'side-effect: verify post_api_admin_user_roles contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_admin_user_roles
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-005
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/admin/menu-permissions:
+    put:
+      operationId: put_api_admin_menu_permissions
+      summary: 메뉴 권한 관리 처리
+      x-related-requirements:
+      - REQ-006
+      x-related-fr:
+      - CMN-FR-007
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_admin_menu_permissions contract'
+      - 'auth: verify put_api_admin_menu_permissions contract'
+      - 'validation: verify put_api_admin_menu_permissions contract'
+      - 'business: verify put_api_admin_menu_permissions contract'
+      - 'side-effect: verify put_api_admin_menu_permissions contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_admin_menu_permissions
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-006
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/admin/function-permissions:
+    put:
+      operationId: put_api_admin_function_permissions
+      summary: 기능 권한 관리 처리
+      x-related-requirements:
+      - REQ-007
+      x-related-fr:
+      - CMN-FR-008
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_admin_function_permissions contract'
+      - 'auth: verify put_api_admin_function_permissions contract'
+      - 'validation: verify put_api_admin_function_permissions contract'
+      - 'business: verify put_api_admin_function_permissions contract'
+      - 'side-effect: verify put_api_admin_function_permissions contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_admin_function_permissions
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-007
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/admin/data-scopes:
+    put:
+      operationId: put_api_admin_data_scopes
+      summary: 데이터 범위 권한 처리
+      x-related-requirements:
+      - REQ-008
+      x-related-fr:
+      - CMN-FR-009
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_admin_data_scopes contract'
+      - 'auth: verify put_api_admin_data_scopes contract'
+      - 'validation: verify put_api_admin_data_scopes contract'
+      - 'business: verify put_api_admin_data_scopes contract'
+      - 'side-effect: verify put_api_admin_data_scopes contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_admin_data_scopes
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-008
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/admin/period-permissions:
+    put:
+      operationId: put_api_admin_period_permissions
+      summary: 기간별 권한 관리 처리
+      x-related-requirements:
+      - REQ-009
+      x-related-fr:
+      - CMN-FR-010
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_admin_period_permissions contract'
+      - 'auth: verify put_api_admin_period_permissions contract'
+      - 'validation: verify put_api_admin_period_permissions contract'
+      - 'business: verify put_api_admin_period_permissions contract'
+      - 'side-effect: verify put_api_admin_period_permissions contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_admin_period_permissions
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-009
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/admin/menu-tree:
+    put:
+      operationId: put_api_admin_menu_tree
+      summary: 메뉴 구조 관리 처리
+      x-related-requirements:
+      - REQ-010
+      x-related-fr:
+      - CMN-FR-013
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_admin_menu_tree contract'
+      - 'auth: verify put_api_admin_menu_tree contract'
+      - 'validation: verify put_api_admin_menu_tree contract'
+      - 'business: verify put_api_admin_menu_tree contract'
+      - 'side-effect: verify put_api_admin_menu_tree contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_admin_menu_tree
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-010
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/admin/menus/{menuId}:
+    put:
+      operationId: put_api_admin_menus_menuId
+      summary: 메뉴 정보 관리 처리
+      x-related-requirements:
+      - REQ-011
+      x-related-fr:
+      - CMN-FR-014
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_admin_menus_menuId contract'
+      - 'auth: verify put_api_admin_menus_menuId contract'
+      - 'validation: verify put_api_admin_menus_menuId contract'
+      - 'business: verify put_api_admin_menus_menuId contract'
+      - 'side-effect: verify put_api_admin_menus_menuId contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+  /api/admin/code-groups:
+    get:
+      operationId: get_api_admin_code_groups
+      summary: 코드그룹 관리 처리
+      x-related-requirements:
+      - REQ-012
+      x-related-fr:
+      - CMN-FR-016
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 조회 요청은 상태를 변경하지 않는다.
+      x-required-tests:
+      - contract test
+  /api/admin/code-groups/{groupId}/codes:
+    get:
+      operationId: get_api_admin_code_groups_groupId_codes
+      summary: 상세코드 관리 처리
+      x-related-requirements:
+      - REQ-013
+      x-related-fr:
+      - CMN-FR-017
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 조회 요청은 상태를 변경하지 않는다.
+      x-required-tests:
+      - contract test
+  /api/admin/settings:
+    put:
+      operationId: put_api_admin_settings
+      summary: 공통 환경설정 처리
+      x-related-requirements:
+      - REQ-014
+      x-related-fr:
+      - CMN-FR-019
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_admin_settings contract'
+      - 'auth: verify put_api_admin_settings contract'
+      - 'validation: verify put_api_admin_settings contract'
+      - 'business: verify put_api_admin_settings contract'
+      - 'side-effect: verify put_api_admin_settings contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_admin_settings
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-014
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/admin/base-years:
+    put:
+      operationId: put_api_admin_base_years
+      summary: 기준연도 관리 처리
+      x-related-requirements:
+      - REQ-015
+      x-related-fr:
+      - CMN-FR-020
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_admin_base_years contract'
+      - 'auth: verify put_api_admin_base_years contract'
+      - 'validation: verify put_api_admin_base_years contract'
+      - 'business: verify put_api_admin_base_years contract'
+      - 'side-effect: verify put_api_admin_base_years contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_admin_base_years
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-015
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/evaluation/areas:
+    put:
+      operationId: put_api_evaluation_areas
+      summary: 평가영역 관리 처리
+      x-related-requirements:
+      - REQ-016
+      x-related-fr:
+      - CMN-FR-026
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_evaluation_areas contract'
+      - 'auth: verify put_api_evaluation_areas contract'
+      - 'validation: verify put_api_evaluation_areas contract'
+      - 'business: verify put_api_evaluation_areas contract'
+      - 'side-effect: verify put_api_evaluation_areas contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_evaluation_areas
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-016
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/evaluation/items:
+    put:
+      operationId: put_api_evaluation_items
+      summary: 평가항목 관리 처리
+      x-related-requirements:
+      - REQ-017
+      x-related-fr:
+      - CMN-FR-027
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_evaluation_items contract'
+      - 'auth: verify put_api_evaluation_items contract'
+      - 'validation: verify put_api_evaluation_items contract'
+      - 'business: verify put_api_evaluation_items contract'
+      - 'side-effect: verify put_api_evaluation_items contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_evaluation_items
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-017
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/evaluation/elements:
+    put:
+      operationId: put_api_evaluation_elements
+      summary: 평가요소 관리 처리
+      x-related-requirements:
+      - REQ-018
+      x-related-fr:
+      - CMN-FR-028
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_evaluation_elements contract'
+      - 'auth: verify put_api_evaluation_elements contract'
+      - 'validation: verify put_api_evaluation_elements contract'
+      - 'business: verify put_api_evaluation_elements contract'
+      - 'side-effect: verify put_api_evaluation_elements contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_evaluation_elements
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-018
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/evaluation/managed-items:
+    put:
+      operationId: put_api_evaluation_managed_items
+      summary: 관리항목 관리 처리
+      x-related-requirements:
+      - REQ-019
+      x-related-fr:
+      - CMN-FR-029
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_evaluation_managed_items contract'
+      - 'auth: verify put_api_evaluation_managed_items contract'
+      - 'validation: verify put_api_evaluation_managed_items contract'
+      - 'business: verify put_api_evaluation_managed_items contract'
+      - 'side-effect: verify put_api_evaluation_managed_items contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_evaluation_managed_items
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-019
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: filter
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/evaluation/scores:
+    put:
+      operationId: put_api_evaluation_scores
+      summary: 평가점수 관리 처리
+      x-related-requirements:
+      - REQ-020
+      x-related-fr:
+      - CMN-FR-030
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_evaluation_scores contract'
+      - 'auth: verify put_api_evaluation_scores contract'
+      - 'validation: verify put_api_evaluation_scores contract'
+      - 'business: verify put_api_evaluation_scores contract'
+      - 'side-effect: verify put_api_evaluation_scores contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_evaluation_scores
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-020
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/evaluation/allocation-rates:
+    put:
+      operationId: put_api_evaluation_allocation_rates
+      summary: 참여구분·배분율 관리 처리
+      x-related-requirements:
+      - REQ-021
+      x-related-fr:
+      - CMN-FR-031
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_evaluation_allocation_rates contract'
+      - 'auth: verify put_api_evaluation_allocation_rates contract'
+      - 'validation: verify put_api_evaluation_allocation_rates contract'
+      - 'business: verify put_api_evaluation_allocation_rates contract'
+      - 'side-effect: verify put_api_evaluation_allocation_rates contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_evaluation_allocation_rates
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-021
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/evaluation/formulas:
+    put:
+      operationId: put_api_evaluation_formulas
+      summary: 계산식 관리 처리
+      x-related-requirements:
+      - REQ-022
+      x-related-fr:
+      - CMN-FR-032
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_evaluation_formulas contract'
+      - 'auth: verify put_api_evaluation_formulas contract'
+      - 'validation: verify put_api_evaluation_formulas contract'
+      - 'business: verify put_api_evaluation_formulas contract'
+      - 'side-effect: verify put_api_evaluation_formulas contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_evaluation_formulas
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-022
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/evaluation/performance-dates:
+    put:
+      operationId: put_api_evaluation_performance_dates
+      summary: 평가일자 관리 처리
+      x-related-requirements:
+      - REQ-023
+      x-related-fr:
+      - CMN-FR-033
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_evaluation_performance_dates contract'
+      - 'auth: verify put_api_evaluation_performance_dates contract'
+      - 'validation: verify put_api_evaluation_performance_dates contract'
+      - 'business: verify put_api_evaluation_performance_dates contract'
+      - 'side-effect: verify put_api_evaluation_performance_dates contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_evaluation_performance_dates
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-023
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/evaluation/input-periods:
+    put:
+      operationId: put_api_evaluation_input_periods
+      summary: 입력기간 관리 처리
+      x-related-requirements:
+      - REQ-024
+      x-related-fr:
+      - CMN-FR-034
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_evaluation_input_periods contract'
+      - 'auth: verify put_api_evaluation_input_periods contract'
+      - 'validation: verify put_api_evaluation_input_periods contract'
+      - 'business: verify put_api_evaluation_input_periods contract'
+      - 'side-effect: verify put_api_evaluation_input_periods contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_evaluation_input_periods
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-024
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/evaluation/edit-periods:
+    put:
+      operationId: put_api_evaluation_edit_periods
+      summary: 수정기간 관리 처리
+      x-related-requirements:
+      - REQ-025
+      x-related-fr:
+      - CMN-FR-035
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_evaluation_edit_periods contract'
+      - 'auth: verify put_api_evaluation_edit_periods contract'
+      - 'validation: verify put_api_evaluation_edit_periods contract'
+      - 'business: verify put_api_evaluation_edit_periods contract'
+      - 'side-effect: verify put_api_evaluation_edit_periods contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_evaluation_edit_periods
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-025
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/evaluation/appeal-periods:
+    put:
+      operationId: put_api_evaluation_appeal_periods
+      summary: 이의신청기간 관리 처리
+      x-related-requirements:
+      - REQ-026
+      x-related-fr:
+      - CMN-FR-036
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_evaluation_appeal_periods contract'
+      - 'auth: verify put_api_evaluation_appeal_periods contract'
+      - 'validation: verify put_api_evaluation_appeal_periods contract'
+      - 'business: verify put_api_evaluation_appeal_periods contract'
+      - 'side-effect: verify put_api_evaluation_appeal_periods contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_evaluation_appeal_periods
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-026
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/evaluation/result-periods:
+    put:
+      operationId: put_api_evaluation_result_periods
+      summary: 결과조회기간 관리 처리
+      x-related-requirements:
+      - REQ-027
+      x-related-fr:
+      - CMN-FR-037
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_evaluation_result_periods contract'
+      - 'auth: verify put_api_evaluation_result_periods contract'
+      - 'validation: verify put_api_evaluation_result_periods contract'
+      - 'business: verify put_api_evaluation_result_periods contract'
+      - 'side-effect: verify put_api_evaluation_result_periods contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_evaluation_result_periods
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-027
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/evaluation/department-chair-periods:
+    put:
+      operationId: put_api_evaluation_department_chair_periods
+      summary: 학과장 확인기간 관리 처리
+      x-related-requirements:
+      - REQ-028
+      x-related-fr:
+      - CMN-FR-038
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_evaluation_department_chair_periods contract'
+      - 'auth: verify put_api_evaluation_department_chair_periods contract'
+      - 'validation: verify put_api_evaluation_department_chair_periods contract'
+      - 'business: verify put_api_evaluation_department_chair_periods contract'
+      - 'side-effect: verify put_api_evaluation_department_chair_periods contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_evaluation_department_chair_periods
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-028
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/evaluation/exception-periods:
+    put:
+      operationId: put_api_evaluation_exception_periods
+      summary: 예외기간 관리 처리
+      x-related-requirements:
+      - REQ-029
+      x-related-fr:
+      - CMN-FR-039
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_evaluation_exception_periods contract'
+      - 'auth: verify put_api_evaluation_exception_periods contract'
+      - 'validation: verify put_api_evaluation_exception_periods contract'
+      - 'business: verify put_api_evaluation_exception_periods contract'
+      - 'side-effect: verify put_api_evaluation_exception_periods contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_evaluation_exception_periods
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-029
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/workflow/status-codes:
+    put:
+      operationId: put_api_workflow_status_codes
+      summary: 상태코드 관리 처리
+      x-related-requirements:
+      - REQ-030
+      x-related-fr:
+      - CMN-FR-040
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_workflow_status_codes contract'
+      - 'auth: verify put_api_workflow_status_codes contract'
+      - 'validation: verify put_api_workflow_status_codes contract'
+      - 'business: verify put_api_workflow_status_codes contract'
+      - 'side-effect: verify put_api_workflow_status_codes contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_workflow_status_codes
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-030
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/workflow/transitions:
+    put:
+      operationId: put_api_workflow_transitions
+      summary: 상태 전이 관리 처리
+      x-related-requirements:
+      - REQ-031
+      x-related-fr:
+      - CMN-FR-041
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 요청 본문 검증 후 PostgreSQL에 변경 이력과 함께 저장한다.
+      x-required-tests:
+      - contract test
+      - integration test
+      - 'happy: verify put_api_workflow_transitions contract'
+      - 'auth: verify put_api_workflow_transitions contract'
+      - 'validation: verify put_api_workflow_transitions contract'
+      - 'business: verify put_api_workflow_transitions contract'
+      - 'side-effect: verify put_api_workflow_transitions contract'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      x-state-transitions:
+      - DRAFT -> CONFIRMED when approval action applies
+      - unchanged for simple configuration save
+    get:
+      operationId: get_api_workflow_transitions
+      summary: 목록 조회
+      x-related-requirements:
+      - REQ-031
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      - $ref: '#/components/parameters/sort'
+      - $ref: '#/components/parameters/filter'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 서버 데이터 범위 조건을 강제한다.
+      x-side-effects:
+      - 없음
+      x-required-tests:
+      - contract test
+  /api/health:
+    get:
+      operationId: get_api_health
+      summary: 필수 산출물 처리
+      x-related-requirements:
+      - REQ-145
+      x-related-fr: []
+      parameters: []
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 권한 없음
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - 권한·데이터범위·기간 조건을 서버에서 검증한다.
+      x-side-effects:
+      - 조회 요청은 상태를 변경하지 않는다.
+      x-required-tests:
+      - contract test
+  /api/auth/login:
+    post:
+      operationId: post_api_auth_login
+      summary: 로컬 계정 로그인
+      x-related-requirements:
+      - REQ-032
+      - REQ-038
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - username
+              - password
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                  format: password
+      responses:
+        '200':
+          description: 로그인 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '400':
+          description: 검증 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: 인증 실패 또는 접근 차단
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+      x-business-rules:
+      - R01~R09 역할과 시스템 사용여부를 확인하고 세션 쿠키를 발급한다.
+      x-side-effects:
+      - 성공/실패 로그인 이력과 requestId를 기록한다.
+      x-required-tests:
+      - contract test
+      - session integration test
+      - 'happy: verify post_api_auth_login contract'
+      - 'auth: verify post_api_auth_login contract'
+      - 'validation: verify post_api_auth_login contract'
+      - 'business: verify post_api_auth_login contract'
+      - 'side-effect: verify post_api_auth_login contract'
+      x-state-transitions:
+      - ANONYMOUS -> AUTHENTICATED
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: SESSION
+  parameters:
+    page:
+      name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    size:
+      name: size
+      in: query
+      schema:
+        type: integer
+        enum:
+        - 20
+        - 50
+        - 100
+        default: 20
+    sort:
+      name: sort
+      in: query
+      schema:
+        type: string
+    filter:
+      name: filter
+      in: query
+      schema:
+        type: string
+      description: field:value 형식의 서버 검증 필터
+  schemas:
+    ApiResponse:
+      type: object
+      required:
+      - success
+      - data
+      - error
+      - requestId
+      properties:
+        success:
+          type: boolean
+        data:
+          nullable: true
+        error:
+          $ref: '#/components/schemas/ApiError'
+          nullable: true
+        requestId:
+          type: string
+    ApiError:
+      type: object
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        fieldErrors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              reason:
+                type: string
