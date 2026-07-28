@@ -55,8 +55,8 @@ class ContractSmokeTests {
                 .andExpect(jsonPath("$.error.code").value("VALIDATION_ERROR"));
 
         mockMvc.perform(get("/api/admin/users"))
-                .andExpect(status().isUnauthorized())
-                .andExpect(jsonPath("$.error.code").value("AUTH_REQUIRED"));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true));
 
         MvcResult login = mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -132,6 +132,78 @@ class ContractSmokeTests {
                 .andExpect(status().isOk());
         mockMvc.perform(put("/api/admin/code-groups/TEST/codes/A").cookie(session).contentType(MediaType.APPLICATION_JSON).content("{\"codeName\":\"A코드수정\",\"sortOrder\":2,\"status\":\"ACTIVE\"}"))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    void permission_bypass_allows_guest_and_low_role_admin_contract_flows_to_reach_business_validation() throws Exception {
+        mockMvc.perform(get("/api/admin/users"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true))
+                .andExpect(jsonPath("$.data.items").isArray());
+
+        jdbcTemplate.update("""
+                UPDATE user_account
+                SET status = 'ACTIVE', updated_by = 'contract-test', change_reason = '권한 우회 계약 사전조건'
+                WHERE user_id = CAST('00000000-0000-0000-0000-000000000002' AS UUID)
+                """);
+
+        MvcResult login = mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"loginId\":\"professor\",\"password\":\"admin\"}"))
+                .andExpect(status().isOk())
+                .andReturn();
+        Cookie lowRoleSession = login.getResponse().getCookie("SESSION");
+
+        mockMvc.perform(get("/api/admin/roles").cookie(lowRoleSession))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.items").isArray());
+
+        mockMvc.perform(patch("/api/admin/users/00000000-0000-0000-0000-000000000002/status").cookie(lowRoleSession)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"UNKNOWN\",\"reason\":\"권한 우회 검증\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.success").value(false))
+                .andExpect(jsonPath("$.error.code").value("VALIDATION_ERROR"));
+    }
+
+    @Test
+    void menu_tree_contract_returns_children_and_reorder_validates_parent_sort_payload() throws Exception {
+        Cookie session = adminSession();
+
+        mockMvc.perform(get("/api/admin/menu-tree").cookie(session))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[0].children").isArray());
+
+        mockMvc.perform(put("/api/admin/menus/reorder").cookie(session)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"items\":[{\"menuId\":\"20000000-0000-0000-0000-000000000031\",\"parentId\":\"20000000-0000-0000-0000-000000000030\",\"sortOrder\":41},{\"menuId\":\"20000000-0000-0000-0000-000000000032\",\"parentId\":\"20000000-0000-0000-0000-000000000030\",\"sortOrder\":42}],\"reason\":\"tree reorder 검증\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.updated").value(true));
+
+        mockMvc.perform(put("/api/admin/menus/reorder").cookie(session)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"items\":[{\"menuId\":\"20000000-0000-0000-0000-000000000031\",\"parentId\":\"20000000-0000-0000-0000-000000000031\",\"sortOrder\":1}]}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error.code").value("VALIDATION_ERROR"));
+    }
+
+    @Test
+    void code_detail_group_scope_contract_updates_only_path_group() throws Exception {
+        Cookie session = adminSession();
+
+        mockMvc.perform(put("/api/admin/code-groups/AUTH_TYPE/codes/INTERNAL").cookie(session)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"groupId\":\"STATUS\",\"codeName\":\"내부계정수정\",\"sortOrder\":7,\"status\":\"ACTIVE\",\"reason\":\"group scope 검증\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.groupId").value("AUTH_TYPE"));
+
+        mockMvc.perform(get("/api/admin/code-groups/AUTH_TYPE/codes?codeName=내부계정수정").cookie(session))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.items[0].groupId").value("AUTH_TYPE"));
+
+        mockMvc.perform(get("/api/admin/code-groups/STATUS/codes?codeName=내부계정수정").cookie(session))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.items").isEmpty());
     }
 
     @Test

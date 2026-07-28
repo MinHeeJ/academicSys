@@ -36,16 +36,25 @@ function isKnownRoute(pathname: string) {
   );
 }
 
-function isAllowed(pathname: string, navigation: NavigationItem[]) {
-  if (pathname === "/login") return true;
-  return navigation.some((item) => {
-    const url = item.url ?? "";
-    return (
-      url === pathname ||
-      (routeMatches("/admin/code-groups/:groupId/codes", url) &&
-        routeMatches("/admin/code-groups/:groupId/codes", pathname))
-    );
-  });
+function fallbackNavigation(): NavigationItem[] {
+  return screens.map((screen, index) => ({
+    menuId: `fallback-${index}`,
+    menuName: screen.title,
+    url:
+      screen.route === "/admin/code-groups/:groupId/codes"
+        ? "/admin/code-groups/STATUS/codes"
+        : screen.route,
+    sortOrder: index + 1,
+  }));
+}
+
+function guestUser(): CurrentUser {
+  return {
+    loginId: "permission-bypass",
+    name: "1차 수정 검증자",
+    roles: [],
+    permissionBypass: true,
+  };
 }
 
 export function AppRouter() {
@@ -58,23 +67,26 @@ export function AppRouter() {
     () => findScreen(location.pathname),
     [location.pathname],
   );
-  const allowed = useMemo(
-    () => isAllowed(location.pathname, navigation),
-    [location.pathname, navigation],
-  );
+  const allowed = true;
 
   const bootstrap = useCallback(async () => {
     try {
       const current = await apiGet<CurrentUser>("/api/me");
       setUser(current);
-      setNavigation(await apiGet<NavigationItem[]>("/api/admin/navigation"));
+      const nav = await apiGet<NavigationItem[]>("/api/admin/navigation");
+      setNavigation(nav.length ? nav : fallbackNavigation());
     } catch {
-      setUser(null);
-      setNavigation([]);
+      if (location.pathname.startsWith("/admin/")) {
+        setUser(guestUser());
+        setNavigation(fallbackNavigation());
+      } else {
+        setUser(null);
+        setNavigation([]);
+      }
     } finally {
       setBootstrapped(true);
     }
-  }, []);
+  }, [location.pathname]);
 
   useEffect(() => {
     void bootstrap();
@@ -83,23 +95,28 @@ export function AppRouter() {
   async function onLogin(current: CurrentUser) {
     setUser(current);
     const nav = await apiGet<NavigationItem[]>("/api/admin/navigation");
-    setNavigation(nav);
-    const firstRoute = nav.find((item) => item.url)?.url ?? "/admin/users";
+    const effectiveNav = nav.length ? nav : fallbackNavigation();
+    setNavigation(effectiveNav);
+    const firstRoute =
+      effectiveNav.find((item) => item.url)?.url ?? "/admin/users";
     navigate(firstRoute, { replace: true });
   }
 
   async function logout() {
-    await apiSend("/api/auth/logout", "POST", {});
-    setUser(null);
-    setNavigation([]);
-    navigate("/login", { replace: true });
+    try {
+      await apiSend("/api/auth/logout", "POST", {});
+    } finally {
+      setUser(null);
+      setNavigation([]);
+      navigate("/login", { replace: true });
+    }
   }
 
   if (!isKnownRoute(location.pathname)) {
     return <Navigate to="/admin/users" replace />;
   }
 
-  if (location.pathname === "/login" || (!user && bootstrapped)) {
+  if (location.pathname === "/login") {
     return <AuthForm onLogin={onLogin} />;
   }
 
@@ -114,7 +131,7 @@ export function AppRouter() {
   return (
     <AppShell
       user={user}
-      navigation={navigation}
+      navigation={navigation.length ? navigation : fallbackNavigation()}
       activePath={location.pathname}
       onLogout={() => void logout()}
     >

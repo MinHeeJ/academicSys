@@ -18,24 +18,27 @@ public class AdminService {
         this.mapper = mapper;
     }
 
-    public Map<String, Object> listUsers(String keyword, int page, int size) {
-        return page(mapper.listUsers(params(keyword, page, size)), page, size);
+    public Map<String, Object> listUsers(Map<String, String> query) {
+        Map<String, Object> params = params(query);
+        return page(mapper.listUsers(params), intParam(query, "page", 0), intParam(query, "size", 20));
     }
 
-    public Map<String, Object> simpleList(String type, String keyword, int page, int size) {
-        Map<String, Object> params = params(keyword, page, size);
+    public Map<String, Object> simpleList(String type, Map<String, String> query) {
+        Map<String, Object> params = params(query);
         params.put("type", type);
-        return page(mapper.simpleList(params), page, size);
+        return page(mapper.simpleList(params), intParam(query, "page", 0), intParam(query, "size", 20));
     }
 
-    public Map<String, Object> listCodes(String groupId, String keyword, int page, int size) {
-        Map<String, Object> params = params(keyword, page, size);
+    public Map<String, Object> listCodes(String groupId, Map<String, String> query) {
+        Map<String, Object> params = params(query);
         params.put("groupId", groupId);
-        return page(mapper.listCodes(params), page, size);
+        return page(mapper.listCodes(params), intParam(query, "page", 0), intParam(query, "size", 20));
     }
 
-    public List<Map<String, Object>> menuTree() {
-        return mapper.menuTree();
+    public List<Map<String, Object>> menuTree(Map<String, String> query) {
+        Map<String, Object> params = params(query);
+        List<Map<String, Object>> rows = mapper.menuTree(params);
+        return buildTree(rows, null);
     }
 
     public List<Map<String, Object>> navigation() {
@@ -163,16 +166,35 @@ public class AdminService {
         if (!(items instanceof List<?> list)) {
             throw validation("정렬 항목을 입력해 주세요.");
         }
+        Map<UUID, String> parentByMenu = new LinkedHashMap<>();
+        Map<String, String> sortByParent = new LinkedHashMap<>();
+        for (Map<String, Object> existing : mapper.menuTree(params(Map.of("size", "500")))) {
+            parentByMenu.put(UUID.fromString(String.valueOf(existing.get("menuId"))), string(existing.get("parentMenuId")));
+        }
         for (Object item : list) {
             if (!(item instanceof Map<?, ?> raw)) {
                 throw validation("정렬 항목 형식이 올바르지 않습니다.");
             }
             Map<String, Object> row = new LinkedHashMap<>();
             raw.forEach((k, v) -> row.put(String.valueOf(k), v));
-            row.put("menuId", UUID.fromString(required(row, "menuId")));
+            UUID menuId = UUID.fromString(required(row, "menuId"));
+            UUID parentId = uuidOrNull(row.getOrDefault("parentMenuId", row.get("parentId")));
+            if (menuId.equals(parentId)) {
+                throw validation("자기 자신을 부모 메뉴로 지정할 수 없습니다.");
+            }
+            if (createsCycle(menuId, parentId, parentByMenu)) {
+                throw validation("순환 계층은 허용되지 않습니다.");
+            }
+            String duplicateKey = String.valueOf(parentId) + ":" + required(row, "sortOrder");
+            if (sortByParent.putIfAbsent(duplicateKey, String.valueOf(menuId)) != null) {
+                throw validation("같은 부모 아래 sortOrder가 중복되었습니다.");
+            }
+            row.put("menuId", menuId);
+            row.put("parentMenuId", parentId);
             row.put("actor", actor(body));
             row.put("reason", reason(body));
             ensureUpdated(mapper.updateMenuOrder(row));
+            parentByMenu.put(menuId, string(parentId));
         }
     }
 
@@ -235,17 +257,50 @@ public class AdminService {
         ensureUpdated(mapper.updateCode(body));
     }
 
-    private Map<String, Object> params(String keyword, int page, int size) {
-        int safeSize = Math.max(1, Math.min(size, 100));
-        int safePage = Math.max(0, page);
+    private Map<String, Object> params(Map<String, String> query) {
+        int safeSize = Math.max(1, Math.min(intParam(query, "size", 20), 100));
+        int safePage = Math.max(0, intParam(query, "page", 0));
         Map<String, Object> params = new LinkedHashMap<>();
-        params.put("keyword", keyword);
-        if (keyword != null && !keyword.isBlank()) {
-            params.put("keywordLike", "%" + keyword + "%");
-        }
+        query.forEach((key, value) -> {
+            if (value != null && !value.isBlank() && !"page".equals(key) && !"size".equals(key) && !"sort".equals(key)) {
+                params.put(key, value);
+                params.put(key + "Like", "%" + value + "%");
+            }
+        });
         params.put("size", safeSize);
         params.put("offset", safePage * safeSize);
         return params;
+    }
+
+    private int intParam(Map<String, String> query, String key, int fallback) {
+        try {
+            return Integer.parseInt(query.getOrDefault(key, String.valueOf(fallback)));
+        } catch (NumberFormatException ex) {
+            return fallback;
+        }
+    }
+
+    private List<Map<String, Object>> buildTree(List<Map<String, Object>> rows, String parentId) {
+        return rows.stream()
+                .filter(row -> java.util.Objects.equals(string(row.get("parentMenuId")), parentId))
+                .map(row -> {
+                    Map<String, Object> node = new LinkedHashMap<>(row);
+                    node.put("children", buildTree(rows, string(row.get("menuId"))));
+                    return node;
+                })
+                .toList();
+    }
+
+    private boolean createsCycle(UUID menuId, UUID parentId, Map<UUID, String> parentByMenu) {
+        UUID cursor = parentId;
+        while (cursor != null) {
+            if (menuId.equals(cursor)) {
+                return true;
+            }
+            String next = parentByMenu.get(cursor);
+            cursor = next == null || next.isBlank() ? null : UUID.fromString(next);
+        }
+        return false;
     }
 
     private Map<String, Object> page(List<Map<String, Object>> rows, int page, int size) {

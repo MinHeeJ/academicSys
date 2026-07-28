@@ -27,8 +27,8 @@ public class AdminController {
     }
 
     @GetMapping("/api/admin/users")
-    public ApiResponse<Map<String, Object>> users(@RequestParam(required = false) String keyword, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
-        return ApiResponse.ok(service.listUsers(keyword, page, size));
+    public ApiResponse<Map<String, Object>> users(@RequestParam Map<String, String> query) {
+        return ApiResponse.ok(service.listUsers(query));
     }
 
     @PatchMapping("/api/admin/users/{userId}/status")
@@ -44,13 +44,13 @@ public class AdminController {
     }
 
     @GetMapping("/api/admin/organizations")
-    public ApiResponse<Map<String, Object>> organizations(@RequestParam(required = false) String keyword, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
-        return ApiResponse.ok(service.simpleList("organizations", keyword, page, size));
+    public ApiResponse<Map<String, Object>> organizations(@RequestParam Map<String, String> query) {
+        return ApiResponse.ok(service.simpleList("organizations", query));
     }
 
     @GetMapping("/api/admin/organizations/tree")
     public ApiResponse<Object> organizationTree() {
-        return ApiResponse.ok(service.simpleList("organizations", null, 0, 200).get("items"));
+        return ApiResponse.ok(service.simpleList("organizations", Map.of("size", "200")).get("items"));
     }
 
     @PutMapping("/api/admin/organizations/{organizationCode}/relationship")
@@ -60,8 +60,8 @@ public class AdminController {
     }
 
     @GetMapping("/api/admin/roles")
-    public ApiResponse<Map<String, Object>> roles(@RequestParam(required = false) String keyword, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
-        return ApiResponse.ok(service.simpleList("roles", keyword, page, size));
+    public ApiResponse<Map<String, Object>> roles(@RequestParam Map<String, String> query) {
+        return ApiResponse.ok(service.simpleList("roles", query));
     }
 
     @PostMapping("/api/admin/roles")
@@ -76,8 +76,8 @@ public class AdminController {
     }
 
     @GetMapping("/api/admin/user-roles")
-    public ApiResponse<Map<String, Object>> userRoles(@RequestParam(required = false) String keyword, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
-        return ApiResponse.ok(service.simpleList("userRoles", keyword, page, size));
+    public ApiResponse<Map<String, Object>> userRoles(@RequestParam Map<String, String> query) {
+        return ApiResponse.ok(service.simpleList("userRoles", query));
     }
 
     @PostMapping("/api/admin/user-roles")
@@ -93,8 +93,8 @@ public class AdminController {
     }
 
     @GetMapping("/api/admin/menu-permissions")
-    public ApiResponse<Map<String, Object>> permissions(@RequestParam(required = false) String keyword, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
-        return ApiResponse.ok(service.simpleList("permissions", keyword, page, size));
+    public ApiResponse<Map<String, Object>> permissions(@RequestParam Map<String, String> query) {
+        return ApiResponse.ok(service.simpleList("permissions", query));
     }
 
     @PutMapping("/api/admin/menu-permissions")
@@ -104,13 +104,13 @@ public class AdminController {
     }
 
     @GetMapping("/api/admin/menu-tree")
-    public ApiResponse<Object> menuTree() {
-        return ApiResponse.ok(service.menuTree());
+    public ApiResponse<Object> menuTree(@RequestParam Map<String, String> query) {
+        return ApiResponse.ok(service.menuTree(query));
     }
 
     @GetMapping("/api/admin/menus")
-    public ApiResponse<Map<String, Object>> menus(@RequestParam(required = false) String keyword, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
-        return ApiResponse.ok(service.simpleList("menus", keyword, page, size));
+    public ApiResponse<Map<String, Object>> menus(@RequestParam Map<String, String> query) {
+        return ApiResponse.ok(service.simpleList("menus", query));
     }
 
     @PostMapping("/api/admin/menus")
@@ -137,8 +137,8 @@ public class AdminController {
     }
 
     @GetMapping("/api/admin/code-groups")
-    public ApiResponse<Map<String, Object>> codeGroups(@RequestParam(required = false) String keyword, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
-        return ApiResponse.ok(service.simpleList("codeGroups", keyword, page, size));
+    public ApiResponse<Map<String, Object>> codeGroups(@RequestParam Map<String, String> query) {
+        return ApiResponse.ok(service.simpleList("codeGroups", query));
     }
 
     @PostMapping("/api/admin/code-groups")
@@ -153,8 +153,8 @@ public class AdminController {
     }
 
     @GetMapping("/api/admin/code-groups/{groupId}/codes")
-    public ApiResponse<Map<String, Object>> codes(@PathVariable String groupId, @RequestParam(required = false) String keyword, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
-        return ApiResponse.ok(service.listCodes(groupId, keyword, page, size));
+    public ApiResponse<Map<String, Object>> codes(@PathVariable String groupId, @RequestParam Map<String, String> query) {
+        return ApiResponse.ok(service.listCodes(groupId, query));
     }
 
     @PostMapping("/api/admin/code-groups/{groupId}/codes")
