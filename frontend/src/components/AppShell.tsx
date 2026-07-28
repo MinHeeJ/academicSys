@@ -15,7 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import type { CurrentUser, NavigationItem } from "../types";
-import { screens } from "../catalog";
+import { findScreen, screens } from "../catalog";
 
 interface Props {
   user: CurrentUser | null;
@@ -68,6 +68,7 @@ export function AppShell({
     },
     {},
   );
+  const currentScreen = findScreen(activePath);
 
   return (
     <div className="min-h-svh bg-sidebar text-foreground">
@@ -137,7 +138,17 @@ export function AppShell({
               <div className="lg:hidden">
                 <p className="text-sm font-semibold text-primary">KNUE Admin</p>
               </div>
-              <div className="hidden items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm text-muted-foreground shadow-xs md:flex md:w-72">
+              <div className="hidden min-w-0 flex-col md:flex">
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <span>홈</span>
+                  <ChevronRight className="size-3" aria-hidden="true" />
+                  <span>{currentScreen.group}</span>
+                </div>
+                <p className="truncate text-sm font-semibold text-foreground">
+                  {currentScreen.title}
+                </p>
+              </div>
+              <div className="hidden items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm text-muted-foreground shadow-xs xl:flex xl:w-72">
                 <Search className="size-4" aria-hidden="true" />
                 <span>메뉴, 사용자, 코드 검색</span>
               </div>
