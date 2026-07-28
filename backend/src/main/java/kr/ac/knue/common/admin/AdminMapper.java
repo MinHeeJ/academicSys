@@ -20,8 +20,8 @@ public interface AdminMapper {
     @SelectProvider(type = AdminSqlProvider.class, method = "listCodes")
     List<Map<String, Object>> listCodes(Map<String, Object> params);
 
-    @Select("SELECT menu_id AS \"menuId\", parent_menu_id AS \"parentMenuId\", menu_code AS \"menuCode\", menu_name AS \"menuName\", screen_id AS \"screenId\", url, sort_order AS \"sortOrder\", status FROM menu WHERE status = 'ACTIVE' ORDER BY sort_order")
-    List<Map<String, Object>> menuTree();
+    @SelectProvider(type = AdminSqlProvider.class, method = "menuTree")
+    List<Map<String, Object>> menuTree(Map<String, Object> params);
 
     @Select("SELECT menu_id AS \"menuId\", parent_menu_id AS \"parentMenuId\", menu_code AS \"menuCode\", menu_name AS \"menuName\", screen_id AS \"screenId\", url, sort_order AS \"sortOrder\", status FROM menu WHERE status = 'ACTIVE' AND url IS NOT NULL ORDER BY sort_order")
     List<Map<String, Object>> navigation();
@@ -62,7 +62,7 @@ public interface AdminMapper {
     @Update("UPDATE menu SET parent_menu_id = #{parentMenuId}, updated_at = CURRENT_TIMESTAMP, updated_by = #{actor}, change_reason = #{reason} WHERE menu_id = #{menuId}")
     int updateMenuParent(Map<String, Object> body);
 
-    @Update("UPDATE menu SET sort_order = #{sortOrder}, updated_at = CURRENT_TIMESTAMP, updated_by = #{actor}, change_reason = #{reason} WHERE menu_id = #{menuId}")
+    @Update("UPDATE menu SET parent_menu_id = #{parentMenuId}, sort_order = #{sortOrder}, updated_at = CURRENT_TIMESTAMP, updated_by = #{actor}, change_reason = #{reason} WHERE menu_id = #{menuId}")
     int updateMenuOrder(Map<String, Object> body);
 
     @Insert("INSERT INTO code_group(group_id, group_name, description, managing_department, status, created_by, updated_by, change_reason) VALUES (#{groupId}, #{groupName}, #{description}, #{managingDepartment}, 'ACTIVE', #{actor}, #{actor}, #{reason})")

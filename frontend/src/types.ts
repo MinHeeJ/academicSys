@@ -17,6 +17,7 @@ export interface CurrentUser {
   loginId: string;
   name?: string;
   roles: Role[];
+  permissionBypass?: boolean;
 }
 export interface ListEnvelope<T> {
   items: T[];
@@ -25,7 +26,8 @@ export interface ListEnvelope<T> {
   count: number;
 }
 export interface AdminItem {
-  [key: string]: string | number | boolean | null | undefined;
+  [key: string]: string | number | boolean | null | undefined | AdminItem[];
+  children?: AdminItem[];
 }
 export interface NavigationItem {
   menuId: string;
