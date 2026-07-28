@@ -112,10 +112,22 @@ describe("App routes and states", () => {
 
     render(<App />);
     await userEvent.click(screen.getByRole("button", { name: "로그인" }));
-    expect(await screen.findByText("사용자 관리")).toBeInTheDocument();
-    await waitFor(() =>
-      expect(screen.getByText("success")).toBeInTheDocument(),
-    );
+    expect(
+      await screen.findByRole("heading", { name: "사용자 관리" }),
+    ).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText("정상")).toBeInTheDocument());
+    expect(await screen.findByText("운영 업무 흐름")).toBeInTheDocument();
+    expect(screen.getByText("1. 조회")).toBeInTheDocument();
+    expect(screen.getByText("2. 선택")).toBeInTheDocument();
+    expect(screen.getByText("3. 검토")).toBeInTheDocument();
+    expect(screen.getByText("4. 저장")).toBeInTheDocument();
+    expect(screen.getByText("API 엔드포인트")).toBeInTheDocument();
+    expect(screen.getByText("/api/admin/users")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "목록에서 행을 선택하면 우측 검토 패널에서 저장 전 내용을 확인할 수 있습니다.",
+      ),
+    ).toBeInTheDocument();
     expect(
       fetchMock.mock.calls.every(([url]) => String(url).startsWith("/api/")),
     ).toBe(true);
